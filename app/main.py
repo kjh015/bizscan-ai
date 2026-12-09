@@ -1,15 +1,20 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 import httpx
 from contextlib import asynccontextmanager
 from app.utils.client_manager import HttpClientManager
+from app.core import internal_api
+from app.core.body_limit import BodySizeLimitMiddleware
+from app.core.errors import register_exception_handlers
 from app.routers import health_router, analysis_router, vector_router
 
-from app.schemas.common_schema import CommonResponse
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # 서명 키나 콜백 주소 허용 목록이 없으면 서명 없는 요청을 받게 되므로 여기서 기동을 멈춘다
+    internal_api.validate_settings()
+
     # [Startup] 앱이 켜질 때 클라이언트 생성
     await HttpClientManager.start()
     
@@ -37,38 +42,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# 서명 검증보다 먼저 본문을 읽으므로 본문 크기 상한을 여기서 적용한다
+app.add_middleware(BodySizeLimitMiddleware)
+
 # 라우터 등록
 app.include_router(health_router.router)
 app.include_router(analysis_router.router)
 app.include_router(vector_router.router)
 
-
-# HTTP 예외 처리 (400, 401, 404 등)
-@app.exception_handler(HTTPException)
-async def http_exception_handler(request, exc: HTTPException):
-    response_body = CommonResponse(
-        isSuccess=False,
-        code=f"COMMON{exc.status_code}",
-        message=exc.detail,
-        result=None
-    )
-    
-    return JSONResponse(
-        status_code=exc.status_code,
-        content=response_body.model_dump()
-    )
-
-# 전역 예외 처리 (서버 내부 로직 에러)
-@app.exception_handler(Exception)
-async def global_exception_handler(request, exc: Exception):
-    response_body = CommonResponse(
-        isSuccess=False,
-        code="COMMON500",
-        message=f"서버 내부 오류: {str(exc)}",
-        result=None
-    )
-    
-    return JSONResponse(
-        status_code=500,
-        content=response_body.model_dump()
-    )
+# 오류 응답(에러 코드·422·500) 처리기를 등록한다
+register_exception_handlers(app)

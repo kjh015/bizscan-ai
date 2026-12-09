@@ -1,5 +1,8 @@
 from typing import List
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, model_validator
+from pydantic_core import PydanticCustomError
+from app.core import internal_api
+from app.core.errors import CALLBACK_ORIGIN_ERROR_TYPE
 from app.schemas.action_plan_schema import ActionDetailResponse, FinalSelectResponse
 from app.schemas.swot_schema import SWOTResponse
 from app.schemas.catchphrase_schema import CatchphraseResponse
@@ -55,6 +58,19 @@ class AnalysisStoreRequest(StoreInfo):
 
     class Config:
         populate_by_name = True
+
+    @model_validator(mode="after")
+    def check_callback_origins(self):
+        # 요청 본문에 적힌 주소로 그대로 POST하므로, 허용한 Spring 주소가 아니면 거부한다(내부망 주소로 요청을 보내게 만드는 공격을 방지한다)
+        allowed = internal_api.get_allowed_callback_origins()
+        for name in ("swot_callback_url", "action_plan_callback_url", "action_detail_callback_url", "fail_callback_url"):
+            url: HttpUrl = getattr(self, name)
+            origin = internal_api.normalize_origin(url.scheme, url.host or "", url.port)
+            if origin not in allowed:
+                raise PydanticCustomError(
+                    CALLBACK_ORIGIN_ERROR_TYPE, "{name}의 주소 {origin}는 허용한 콜백 주소가 아니다", {"name": name, "origin": origin}
+                )
+        return self
 
 # 요약 정보 Request DTO
 class SummaryRequest(BaseModel):

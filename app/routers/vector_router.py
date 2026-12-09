@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from app.schemas.vector_schema import StoreSwotIngestRequest, SimilarityResponse
 from app.services.vector_service import vector_service
+from app.utils.signing import verify_internal_signature
 
-router = APIRouter(prefix="/api/vector", tags=["Vector Search"])
+# 요청마다 OpenAI 임베딩을 만들므로 Spring이 서명한 요청만 받는다
+router = APIRouter(prefix="/api/vector", tags=["Vector Search"], dependencies=[Depends(verify_internal_signature)])
 
 # 1. 데이터 적재 (Ingest)
 @router.post("/ingest", status_code=201)
