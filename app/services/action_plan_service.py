@@ -136,7 +136,7 @@ async def create_action_plan(swot_data: SWOTResponse, action_plan_callback_url: 
         
     
     except Exception as e:
-        # 에러 발생 시 로그를 남기고 SpringBoot에 알림
+        # 에러 발생 시 로그를 남기고 백엔드 서버에 알림
         logger.error(f"작업 중 에러 발생: {str(e)}", exc_info=True)
         
         payload = CallbackResponse(

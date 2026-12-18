@@ -21,3 +21,8 @@ dependencies = [
     "tenacity>=9.1.2",
     "uvicorn>=0.40.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
