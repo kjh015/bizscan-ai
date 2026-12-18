@@ -50,7 +50,7 @@ async def send_callback(url: HttpUrl, payload: Union[BaseModel, Dict[str, Any]])
     # 서명은 실제로 보내는 바이트로 만들므로 직접 직렬화해 content=로 보낸다
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
-    # 이 함수는 @retry가 시도마다 다시 호출하므로 시도마다 새 시각으로 서명한다. 같은 서명을 다시 보내면 Spring이 재전송으로 거부한다
+    # 이 함수는 @retry가 시도마다 다시 호출하므로 시도마다 새 시각으로 서명한다. 같은 서명을 다시 보내면 백엔드 서버가 재전송으로 거부한다
     request = client.build_request(
         "POST",
         str(url),

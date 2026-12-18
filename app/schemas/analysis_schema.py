@@ -61,7 +61,7 @@ class AnalysisStoreRequest(StoreInfo):
 
     @model_validator(mode="after")
     def check_callback_origins(self):
-        # 요청 본문에 적힌 주소로 그대로 POST하므로, 허용한 Spring 주소가 아니면 거부한다(내부망 주소로 요청을 보내게 만드는 공격을 방지한다)
+        # 요청 본문에 적힌 주소로 그대로 POST하므로, 허용한 백엔드 서버 주소가 아니면 거부한다(내부망 주소로 요청을 보내게 만드는 공격을 방지한다)
         allowed = internal_api.get_allowed_callback_origins()
         for name in ("swot_callback_url", "action_plan_callback_url", "action_detail_callback_url", "fail_callback_url"):
             url: HttpUrl = getattr(self, name)

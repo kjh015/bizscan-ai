@@ -50,5 +50,5 @@ app.include_router(health_router.router)
 app.include_router(analysis_router.router)
 app.include_router(vector_router.router)
 
-# 오류 응답(에러 코드·422·500) 처리기를 등록한다
+# 에러 응답(에러 코드·422·500) 처리기를 등록한다
 register_exception_handlers(app)

@@ -1,4 +1,4 @@
-"""Spring 서버와 주고받는 요청의 서명을 만들고 확인한다. Spring의 InternalApiSigner와 같은 규격이다.
+"""백엔드 서버와 주고받는 요청의 서명을 만들고 확인한다. 백엔드 서버의 InternalApiSigner와 같은 규격이다.
 
     X-Bizscan-Timestamp: <epoch seconds>
     X-Bizscan-Nonce: <16바이트 난수, 소문자 16진수 32자>
@@ -149,7 +149,7 @@ def _reject(request: Request, reason: str, error: ErrorCode) -> ApiException:
 
 
 async def verify_internal_signature(request: Request) -> None:
-    """Spring이 서명한 요청만 통과시키는 FastAPI 의존성이다. 헤더 → 시각 → nonce 형식 → 서명 → 재전송 순서로 확인한다.
+    """백엔드 서버가 서명한 요청만 통과시키는 FastAPI 의존성이다. 헤더 → 시각 → nonce 형식 → 서명 → 재전송 순서로 확인한다.
     본문 크기 상한은 이 의존성보다 먼저 본문을 읽는 지점(BodySizeLimitMiddleware)에서 적용한다"""
     timestamp_header = request.headers.get(TIMESTAMP_HEADER, "").strip()
     nonce = request.headers.get(NONCE_HEADER, "").strip()

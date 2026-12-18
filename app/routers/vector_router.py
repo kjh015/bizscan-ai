@@ -3,7 +3,7 @@ from app.schemas.vector_schema import StoreSwotIngestRequest, SimilarityResponse
 from app.services.vector_service import vector_service
 from app.utils.signing import verify_internal_signature
 
-# 요청마다 OpenAI 임베딩을 만들므로 Spring이 서명한 요청만 받는다
+# 요청마다 OpenAI 임베딩을 만들므로 백엔드 서버가 서명한 요청만 받는다
 router = APIRouter(prefix="/api/vector", tags=["Vector Search"], dependencies=[Depends(verify_internal_signature)])
 
 # 1. 데이터 적재 (Ingest)
@@ -11,7 +11,7 @@ router = APIRouter(prefix="/api/vector", tags=["Vector Search"], dependencies=[D
 async def ingest_vector_data(request: StoreSwotIngestRequest):
     """
     [POST] SWOT 분석 결과를 벡터 DB(Qdrant)에 저장합니다.
-    Spring Boot에서 마이그레이션하거나, 분석이 완료되었을 때 호출됩니다.
+    백엔드 서버에서 마이그레이션하거나, 분석이 완료되었을 때 호출됩니다.
     """
     result = await vector_service.ingest_store_swot(request)
     

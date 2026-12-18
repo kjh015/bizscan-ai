@@ -1,7 +1,7 @@
-"""공통 오류 응답과 에러 코드를 정의한다.
+"""공통 에러 응답과 에러 코드를 정의한다.
 
 응답 형식은 성공 응답과 같은 CommonResponse다(isSuccess, code, message, result).
-서버 간 요청 서명 관련 코드는 Spring(ErrorCode)과 같은 코드·메시지를 사용해 두 서버 로그를 같은 이름으로 확인한다.
+서버 간 요청 서명 관련 코드는 백엔드 서버(ErrorCode)와 같은 코드·메시지를 사용해 두 서버 로그를 같은 이름으로 확인한다.
 """
 
 from enum import Enum

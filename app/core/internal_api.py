@@ -1,7 +1,7 @@
-"""Spring 서버와 주고받는 요청의 서명 키와 콜백 주소 허용 목록을 환경 변수에서 읽는다.
+"""백엔드 서버와 주고받는 요청의 서명 키와 콜백 주소 허용 목록을 환경 변수에서 읽는다.
 
-INTERNAL_API_SECRET은 Spring의 internal-api.secret과 같은 값이다.
-ALLOWED_CALLBACK_ORIGINS는 콜백을 보내도 되는 Spring 주소(scheme://host:port)를 쉼표로 이어 적는다.
+INTERNAL_API_SECRET은 백엔드 서버의 internal-api.secret과 같은 값이다.
+ALLOWED_CALLBACK_ORIGINS는 콜백을 보내도 되는 백엔드 서버 주소(scheme://host:port)를 쉼표로 이어 적는다.
 둘 중 하나라도 없으면 앱이 기동할 때 실패한다(validate_settings).
 INTERNAL_API_MAX_BODY_BYTES는 요청 본문 크기 상한(바이트)이다. 없으면 1MB를 사용한다.
 """
