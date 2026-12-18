@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from app.core.logger import logger
 from app.utils.client_manager import HttpClientManager
+from app.utils.signing import sign_request
 from app.schemas.analysis_schema import SummaryRequest, SummaryResponse
 
 base_url = os.getenv("BASE_URL")
@@ -46,13 +47,21 @@ async def send_callback(url: HttpUrl, payload: Union[BaseModel, Dict[str, Any]])
 
     # 데이터 직렬화
     data = payload.model_dump(mode="json") if isinstance(payload, BaseModel) else payload
+    # 서명은 실제로 보내는 바이트로 만들므로 직접 직렬화해 content=로 보낸다
+    body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+    # 이 함수는 @retry가 시도마다 다시 호출하므로 시도마다 새 시각으로 서명한다. 같은 서명을 다시 보내면 백엔드 서버가 재전송으로 거부한다
+    request = client.build_request(
+        "POST",
+        str(url),
+        content=body,
+        headers={"Content-Type": "application/json"},
+        timeout=60.0,
+    )
+    sign_request(request)
 
     # callback 실패 시 service 로직의 fail_callback 수행
-    response = await client.post(
-        str(url),
-        json=data,
-        timeout=60.0
-    )
+    response = await client.send(request)
     response.raise_for_status()
     return True
     
@@ -82,11 +91,10 @@ async def get_summary_data(
     logger.info("현재 url: " + url)
     logger.info("Test URL: " + test_url)
 
-    # 실패 시 @retry로 최대 3회 재시도
-    response = await client.get(
-        url, 
-        params=params, 
-    )
+    # 실패 시 @retry로 최대 3회 재시도. 시도마다 새 시각으로 서명한다
+    request = client.build_request("GET", url, params=params)
+    sign_request(request)
+    response = await client.send(request)
     
     # HTTP 상태 코드가 200번대가 아닐 경우 에러 발생
     response.raise_for_status()
