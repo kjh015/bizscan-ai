@@ -80,13 +80,19 @@
 
 AI 분석 요청부터 단계별 콜백, 상태 폴링으로 이어지는 비동기 처리 흐름을 개선 대상으로 삼았습니다.
 
-이 저장소에는 AI 서버 쪽 개선 내용을 정리했습니다. 트랜잭션과 외부 API 호출 분리, 콜백 멱등성 보장, 폴링 간격 재산정 등 백엔드 서버 쪽 개선과 전체 측정 결과는 [bizscan-be README](https://github.com/kjh015/bizscan-be)에 정리했습니다.
+이 저장소에는 AI 서버 쪽 개선 내용을 정리했습니다. 트랜잭션과 외부 API 호출 분리, 콜백 멱등성 보장, 폴링 간격 재산정 등 백엔드 서버 쪽 개선과 전체 측정 결과는 [bizscan-be README](https://github.com/kjh015/bizscan-be)에 정리했습니다. 아래 개선 항목의 설계 결정과 검증 과정은 [설계 문서: 서버 간 요청 서명과 재전송 차단](https://github.com/kjh015/bizscan-be/blob/main/docs/design/03-%EC%84%9C%EB%B2%84%EA%B0%84%EC%9A%94%EC%B2%AD%EC%84%9C%EB%AA%85.md)에서 볼 수 있습니다.
 
 ### 분석 흐름
 
+<img width="1000" alt="분석 요청 흐름" src="https://raw.githubusercontent.com/kjh015/bizscan-be/main/docs/images/%EB%B6%84%EC%84%9D%EC%9A%94%EC%B2%AD%ED%9D%90%EB%A6%84.png" />
+
 1. **분석 요청**: 백엔드 서버가 분석 요청을 저장하고 AI 서버에 분석을 요청합니다.
-2. **단계별 콜백**: AI 서버는 분석을 4단계로 진행하며 각 단계가 완료될 때마다 백엔드 서버에 콜백을 전송합니다. 응답을 받지 못하면 최대 3회까지 재시도합니다.
+2. **단계별 콜백**: AI 서버는 분석을 4단계로 진행하며 각 단계가 완료될 때마다 백엔드 서버에 콜백을 전송합니다. 응답을 받지 못하면 최대 3회까지 시도합니다. 분석이 끝날 때까지 HTTP 연결을 유지하지 않도록 접수 응답과 결과 전달을 분리했습니다.
 3. **상태 폴링**: 프론트엔드는 분석 상태 API를 주기적으로 호출합니다. 백엔드 서버는 현재 상태에 따라 다음 폴링까지의 대기 시간(`pollingTime`)을 응답에 포함합니다.
+
+AI 서버의 단계별 작업과 콜백에 따른 분석 상태 변화는 다음과 같습니다.
+
+<img width="800" alt="단계별 콜백 흐름" src="https://raw.githubusercontent.com/kjh015/bizscan-be/main/docs/images/%EB%8B%A8%EA%B3%84%EB%B3%84%EC%BD%9C%EB%B0%B1%ED%9D%90%EB%A6%84.png" />
 
 ---
 
@@ -395,7 +401,7 @@ AI 서버는 Nonce 기록을 프로세스 메모리에 저장하므로 여러 �
 
 `/health`를 제외한 모든 API에는 서명 검증 의존성인 `verify_internal_signature`를 적용한다. 새 API를 추가할 때 해당 의존성을 누락하면 `tests/test_body_limit.py`의 라우트 점검 테스트가 실패한다.
 
-백엔드 서버의 본문 크기 상한 및 `ROLE_INTERNAL_API` 역할 부여 방식은 `bizscan-be` README의 「백엔드 서버의 추가 처리」 항목을 참고한다.
+백엔드 서버의 본문 크기 상한 및 `ROLE_INTERNAL_API` 역할 부여 방식은 `bizscan-be` README의 「백엔드 서버의 추가 보안 처리」 항목을 참고한다.
 
 ### 에러 응답
 
