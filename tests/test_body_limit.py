@@ -9,7 +9,6 @@ import importlib
 import pytest
 from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
-from qdrant_client import QdrantClient
 
 from app.core import internal_api
 from app.utils import signing
@@ -22,12 +21,8 @@ PUBLIC_PATHS = {"/health"}
 
 @pytest.fixture(scope="module")
 def app():
-    """실제 앱을 가져온다. 가져오는 동안만 LLM 키 확인과 Qdrant 컬렉션 확인을 대체한다.
-    이 테스트는 LLM과 Qdrant를 호출하지 않는다"""
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setenv("OPENAI_API_KEY", "test-dummy-key-not-used")
-        patch.setattr(QdrantClient, "collection_exists", lambda self, name: True)
-        return importlib.import_module("app.main").app
+    """실제 앱을 가져온다. 기동 절차를 실행하지 않으므로 LLM과 Qdrant에 연결하지 않는다"""
+    return importlib.import_module("app.main").app
 
 
 @pytest.fixture

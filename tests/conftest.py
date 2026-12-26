@@ -1,4 +1,9 @@
+import os
+
 import pytest
+
+# 앱 모듈은 불러올 때 키가 있는지 확인한다. 테스트는 OpenAI를 호출하지 않으므로 실제 키 대신 이 값을 쓴다
+os.environ["OPENAI_API_KEY"] = "test-dummy-key-not-used"
 
 from app.utils import signing
 

@@ -2,6 +2,7 @@
 import re
 from pydantic import HttpUrl
 from app.core.logger import logger
+from app.core.llm_usage import track_usage
 
 from app.services.swot_service import create_swot
 from app.services.action_plan_service import create_action_plan
@@ -12,6 +13,12 @@ from app.services.vector_service import vector_service
 from app.schemas.vector_schema import StoreSwotIngestRequest, SwotItem
 
 async def run_analysis_flow(request: AnalysisStoreRequest):
+    # 분석 1건의 LLM 호출 수, 토큰, 비용을 끝날 때 한 줄로 남긴다
+    with track_usage(request.request_id):
+        await _run_analysis(request)
+
+
+async def _run_analysis(request: AnalysisStoreRequest):
     try:
         keyword = generate_keyword(request.address, request.signature)        
 
@@ -35,6 +42,10 @@ async def run_analysis_flow(request: AnalysisStoreRequest):
             request_id=request.request_id, 
             fail_callback_url=request.fail_callback_url
         )
+        if swot_data is None:
+            # create_swot이 실패 콜백을 이미 보냈으므로 다시 보내지 않고 흐름을 끝낸다
+            logger.info(f"--- [Request ID: {request.request_id}] SWOT 생성 실패로 분석 종료 ---")
+            return
 
         try:
             logger.info(f"--- [Store ID: {request.store_id}] 벡터 데이터 적재 시작 ---")
