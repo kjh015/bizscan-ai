@@ -16,3 +16,8 @@ wheels/
 # Vector
 docker/qdrant_data
 
+# Local work notes
+/worklog/
+
+# Experiment results
+/experiments/**/results/

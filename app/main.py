@@ -8,20 +8,27 @@ from app.core import internal_api
 from app.core.body_limit import BodySizeLimitMiddleware
 from app.core.errors import register_exception_handlers
 from app.routers import health_router, analysis_router, vector_router
+from app.services.action_plan_service import get_waves
+from app.services.vector_service import vector_service
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # 서명 키나 콜백 주소 허용 목록이 없으면 서명 없는 요청을 받게 되므로 여기서 기동을 멈춘다
     internal_api.validate_settings()
+    # 실행 전략 처리 방식이 잘못 적혀 있으면 분석이 들어온 뒤가 아니라 기동할 때 실패한다
+    get_waves()
 
     # [Startup] 앱이 켜질 때 클라이언트 생성
     await HttpClientManager.start()
-    
-    yield  # 앱이 실행되는 동안 유지
-    
-    # [Shutdown] 앱이 꺼질 때 클라이언트 종료
-    await HttpClientManager.stop()
+    try:
+        await vector_service.start()
+
+        yield  # 앱이 실행되는 동안 유지
+    finally:
+        # [Shutdown] 앱이 꺼질 때 클라이언트 종료
+        await vector_service.stop()
+        await HttpClientManager.stop()
 
 
 

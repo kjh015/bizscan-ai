@@ -1,0 +1,27 @@
+[
+  {
+    "key": "cafe",
+    "store": {"storeId": 1, "name": "카페 A", "address": "서울특별시 성동구", "category": "카페/베이커리", "categoryDetail": "일반 카페", "price": "1만원 미만", "target": "20대", "painPoint": "경쟁력 확보", "signature": "들깨크림라떼", "tags": [{"type": "분위기", "name": "#힙한"}]},
+    "assumed": ["target", "painPoint", "tags", "signature는 메뉴판에 있는 메뉴 중에서 골랐다"]
+  },
+  {
+    "key": "korean",
+    "store": {"storeId": 2, "name": "한식당 B", "address": "서울특별시 성동구", "category": "식당", "categoryDetail": "한식", "price": "1만원 ~ 2만원", "target": "30~40대", "painPoint": "단골 관리", "signature": "감자탕", "tags": [{"type": "분위기", "name": "#활기찬"}]},
+    "assumed": ["target", "painPoint", "tags"]
+  },
+  {
+    "key": "bar",
+    "store": {"storeId": 3, "name": "주점 C", "address": "서울특별시 성동구", "category": "주점", "categoryDetail": "포차", "price": "2만원 ~ 4만원", "target": "20대", "painPoint": "수익 개선", "signature": "화산마라전골", "tags": [{"type": "분위기", "name": "#레트로"}]},
+    "assumed": ["target", "painPoint", "tags", "categoryDetail은 중식주점에 맞는 값이 없어 포차로 골랐다"]
+  },
+  {
+    "key": "bakery",
+    "store": {"storeId": 4, "name": "베이커리 D", "address": "서울특별시 성동구", "category": "카페/베이커리", "categoryDetail": "베이커리/디저트", "price": "1만원 미만", "target": "가족 단위", "painPoint": "상품 기획", "signature": "식빵", "tags": [{"type": "운영", "name": "#포장전문"}]},
+    "assumed": ["target", "painPoint", "tags"]
+  },
+  {
+    "key": "snack",
+    "store": {"storeId": 5, "name": "분식집 E", "address": "서울특별시 성동구", "category": "식당", "categoryDetail": "패스트푸드", "price": "1만원 미만", "target": "지역 주민", "painPoint": "고객 유입", "signature": "떡볶이", "tags": [{"type": "특징", "name": "#가성비"}]},
+    "assumed": ["target", "painPoint", "tags", "categoryDetail은 분식에 맞는 값이 없어 패스트푸드로 골랐다"]
+  }
+]

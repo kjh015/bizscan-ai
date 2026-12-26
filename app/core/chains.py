@@ -1,6 +1,6 @@
 from langchain_core.runnables import Runnable
 
-from app.core.llm_client import build_structured_chain, chatOpenAI_4o, chatOpenAI_5
+from app.core.llm_client import build_structured_chain, chat_model
 from app.schemas.action_plan_schema import ActionDetailResponse, CandidateResponse, EvaluateResponse, FinalSelectResponse
 from app.schemas.catchphrase_schema import CatchphraseResponse
 from app.schemas.swot_schema import SWOTResponse
@@ -13,36 +13,36 @@ from app.core.prompt_templates.catchphrase_templates import get_catchphrase_prom
 from app.core.prompt_templates.swot_templates import get_swot_prompt
 
 swot_chain: Runnable = build_structured_chain(
-    chatOpenAI_4o,
+    chat_model,
     get_swot_prompt(),
     SWOTResponse,
 )
 catchphrase_chain: Runnable = build_structured_chain(
-    chatOpenAI_4o,
+    chat_model,
     get_catchphrase_prompt(),
     CatchphraseResponse,
 )
 
 candidate_chain: Runnable = build_structured_chain(
-    chatOpenAI_4o,
+    chat_model,
     get_candidate_prompt(),
     CandidateResponse
 )
 
 evaluate_chain: Runnable = build_structured_chain(
-    chatOpenAI_4o,
+    chat_model,
     get_evaluate_prompt(),
     EvaluateResponse
 )
 
 final_select_chain: Runnable = build_structured_chain(
-    chatOpenAI_4o,
+    chat_model,
     get_selection_prompt(),
     FinalSelectResponse
 )
 
 action_detail_chain: Runnable = build_structured_chain(
-    chatOpenAI_4o,
+    chat_model,
     get_action_detail_prompt(),
     ActionDetailResponse,
 )

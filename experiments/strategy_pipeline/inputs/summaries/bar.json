@@ -1,0 +1,23 @@
+{
+  "fetched_at": "2026-12-24T23:17:28.522639+09:00",
+  "request": {
+    "address": "서울특별시 성동구",
+    "category": "주점",
+    "storeName": "주점 C",
+    "keyword": "성동 화산마라전골"
+  },
+  "summary": {
+    "mainAgeGroup": "20대",
+    "mainGender": "남성",
+    "peakTime": "저녁(17-21)",
+    "avgDailyPop": 680,
+    "competitorCount": 0,
+    "competitionLevel": "LOW",
+    "avgMonthIncome": 3099614,
+    "mainHousingType": "아파트",
+    "topHashtags": "#사근동술집, #사근동핫플",
+    "myReviewCount": 480,
+    "avgCompReviewCount": 0.0,
+    "myRating": 4.4
+  }
+}
