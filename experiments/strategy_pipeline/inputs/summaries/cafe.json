@@ -1,0 +1,23 @@
+{
+  "fetched_at": "2026-12-24T23:17:19.585191+09:00",
+  "request": {
+    "address": "서울특별시 성동구",
+    "category": "카페/베이커리",
+    "storeName": "카페 A",
+    "keyword": "성동 들깨크림라떼"
+  },
+  "summary": {
+    "mainAgeGroup": "20대",
+    "mainGender": "여성",
+    "peakTime": "저녁(17-21)",
+    "avgDailyPop": 146,
+    "competitorCount": 122,
+    "competitionLevel": "HIGH",
+    "avgMonthIncome": 3870717,
+    "mainHousingType": "아파트",
+    "topHashtags": "#성수1가카페, #성수1가핫플",
+    "myReviewCount": 178,
+    "avgCompReviewCount": 361.3333333333333,
+    "myRating": 4.4
+  }
+}

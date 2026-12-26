@@ -1,0 +1,23 @@
+{
+  "fetched_at": "2026-12-24T23:17:43.366515+09:00",
+  "request": {
+    "address": "서울특별시 성동구",
+    "category": "식당",
+    "storeName": "분식집 E",
+    "keyword": "성동 떡볶이"
+  },
+  "summary": {
+    "mainAgeGroup": "50대",
+    "mainGender": "남성",
+    "peakTime": "오후(14-17)",
+    "avgDailyPop": 7,
+    "competitorCount": 16,
+    "competitionLevel": "MID",
+    "avgMonthIncome": 3900841,
+    "mainHousingType": "아파트",
+    "topHashtags": "#행당음식, #행당핫플",
+    "myReviewCount": 120,
+    "avgCompReviewCount": 2107.0,
+    "myRating": 4.4
+  }
+}
