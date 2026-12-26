@@ -1,0 +1,23 @@
+{
+  "fetched_at": "2026-12-24T23:17:26.690803+09:00",
+  "request": {
+    "address": "서울특별시 성동구",
+    "category": "식당",
+    "storeName": "한식당 B",
+    "keyword": "성동 감자탕"
+  },
+  "summary": {
+    "mainAgeGroup": "20대",
+    "mainGender": "여성",
+    "peakTime": "오후(14-17)",
+    "avgDailyPop": 175,
+    "competitorCount": 3,
+    "competitionLevel": "LOW",
+    "avgMonthIncome": 2900762,
+    "mainHousingType": "아파트",
+    "topHashtags": "#성수2가음식, #성수2가핫플",
+    "myReviewCount": 13345,
+    "avgCompReviewCount": 3154.5,
+    "myRating": 4.7
+  }
+}
